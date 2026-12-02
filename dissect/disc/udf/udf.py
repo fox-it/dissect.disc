@@ -159,7 +159,7 @@ class UDF(BaseDisc):
         partition_maps = BytesIO(self.logical_volume_descriptor.partition_maps)
         for partition_reference_number in range(self.logical_volume_descriptor.number_of_partition_maps):
             generic_partition_map = c_udf.udf_generic_partition_map(partition_maps)
-            partition_map_dump = generic_partition_map.dumps()
+            partition_map_dump = bytes(generic_partition_map)
 
             if generic_partition_map.partition_map_type == c_udf.GP_PARTITION_MAP_TYPE_1:
                 # The most simple type of partition, which just maps a partition number to a physical partition.

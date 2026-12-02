@@ -17,14 +17,14 @@ udf_def = """
 struct udf_charspec {
     uint8           charset_type;
     char            charset_info[63];
-}
+};
 
 /* Entity Identifier (ECMA 167 1/7.4) */
 struct udf_entity_id {
     uint8           flags;
     char            identifier[23];
     char            identifier_suffix[8];
-}
+};
 
 /* Timestamp (ECMA 167 1/7.3) */
 struct udf_timestamp {
@@ -39,7 +39,7 @@ struct udf_timestamp {
     uint8           centiseconds;
     uint8           hundreds_of_microseconds;
     uint8           microseconds;
-}
+};
 
 /* ======== ECMA-167 Part 3: Volume Structure ======== */
 
@@ -47,7 +47,7 @@ struct udf_timestamp {
 struct udf_extent_ad {
     uint32          extent_length;
     uint32          extent_location;
-}
+};
 
 /* Tag Identifier (ECMA 167 3/7.2.1) */
 enum udf_tag_identifier : uint16 {
@@ -65,7 +65,7 @@ struct udf_tag {
     uint16          descriptor_crc;
     uint16          descriptor_crc_length;
     uint32          tag_location;
-}
+};
 
 /* Primary Volume Descriptor (ECMA 167 3/10.1) */
 struct udf_primary_volume_descriptor {
@@ -90,7 +90,7 @@ struct udf_primary_volume_descriptor {
     uint32          predecessor_volume_descriptor_sequence_location;
     uint16          flags;
     char            reserved[22];
-}
+};
 
 /* Anchor Volume Descriptor Pointer (ECMA 167 3/10.2) */
 struct udf_anchor_volume_descriptor_pointer {
@@ -98,7 +98,7 @@ struct udf_anchor_volume_descriptor_pointer {
     udf_extent_ad   main_volume_descriptor_sequence_extent;
     udf_extent_ad   reserve_volume_descriptor_sequence_extent;
     char            reserved[480];
-}
+};
 
 /* Partition Descriptor (ECMA 167 3/10.5) */
 struct udf_partition_descriptor {
@@ -113,7 +113,7 @@ struct udf_partition_descriptor {
     udf_entity_id   implementation_identifier;
     char            implementation_use[128];
     char            reserved[156];
-}
+};
 
 /* Logical Volume Descriptor (ECMA 167 3/10.6) */
 struct udf_logical_volume_descriptor {
@@ -129,7 +129,7 @@ struct udf_logical_volume_descriptor {
     char            implementation_use[128];
     udf_extent_ad   integrity_sequence_extent;
     char            partition_maps[512 - 424]; // 512 bytes minutes length of the other fields
-}
+};
 
 /* Generic Partition Map (ECMA 167 3/10.7.1) */
 struct udf_generic_partition_map {
@@ -149,7 +149,7 @@ struct udf_partition_map_type_1 {
     uint8           partition_map_length;
     uint16          volume_sequence_number;
     uint16          partition_number;
-}
+};
 
 /* Type 2 Partition Map (ECMA 167 3/10.7.3) */
 struct udf_partition_map_type_2 {
@@ -160,7 +160,7 @@ struct udf_partition_map_type_2 {
     uint16          volume_sequence_number;
     uint16          partition_number;
     char            data[partition_map_length - 40];
-}
+};
 
 /* ======== ECMA-167 Part 4: File Structure ======== */
 
@@ -168,7 +168,7 @@ struct udf_partition_map_type_2 {
 struct udf_lb_addr {
     uint32          logical_block_number;
     uint16          partition_reference_number;
-}
+};
 
 /* Short Allocation Descriptor (ECMA 167 4/14.14.1) */
 struct udf_short_allocation_descriptor {
@@ -181,7 +181,7 @@ struct udf_long_allocation_descriptor {
     uint32          extent_length;
     udf_lb_addr     extent_location;
     char            implementation_use[6];
-}
+};
 
 /* File Set Descriptor (ECMA 167 4/14.1) */
 struct udf_file_set_descriptor {
@@ -204,7 +204,7 @@ struct udf_file_set_descriptor {
     udf_long_allocation_descriptor  next_extent;
     udf_long_allocation_descriptor  system_stream_directory_icb;
     char            reserved[32];
-}
+};
 
 /* File Identifier Descriptor (ECMA 167 4/14.4) */
 struct udf_file_identifier_descriptor {
@@ -216,7 +216,7 @@ struct udf_file_identifier_descriptor {
     uint16          length_of_implementation_use;
     char            implementation_use[length_of_implementation_use];
     char            file_identifier[length_of_file_identifier];
-}
+};
 
 /* Strategy Type (ECMA 167 4/14.6.2) */
 enum udf_icb_strategy_type: uint16 {
@@ -260,7 +260,7 @@ struct udf_icb_tag {
     udf_icb_file_type       file_type;
     udf_lb_addr             parent_icb_location;
     udf_icb_tag_flags       flags;
-}
+};
 
 /* File Entry (ECMA 167 4/14.9) */
 struct udf_file_entry {
@@ -285,7 +285,7 @@ struct udf_file_entry {
     uint32          length_of_allocation_descriptors;
     char            extended_attributes[length_of_extended_attributes];
     char            allocation_descriptors[length_of_allocation_descriptors];
-}
+};
 
 /* Component Type (ECMA 167 4/14.16.1.1) */
 enum udf_component_type: uint8 {
@@ -298,7 +298,7 @@ struct udf_path_component {
     uint8           length_of_component_identifier;
     uint16          component_file_version_number;
     char            component_identifier[length_of_component_identifier];
-}
+};
 
 /* Extended File Entry (ECMA 167 4/14.17) */
 struct udf_extended_file_entry {
@@ -327,7 +327,7 @@ struct udf_extended_file_entry {
     uint32          length_of_allocation_descriptors;
     char            extended_attributes[length_of_extended_attributes];
     char            allocation_descriptors[length_of_allocation_descriptors];
-}
+};
 
 /* ======== UDF ======== */
 
@@ -340,7 +340,7 @@ struct udf_virtual_partition_map {
     uint16          volume_sequence_number;
     uint16          partition_number;
     char            reserved2[24];
-}
+};
 
 /* Sparable Partition Map (UDF 2.60 2.2.9) */
 struct udf_sparable_partition_map {
@@ -355,7 +355,7 @@ struct udf_sparable_partition_map {
     char            reserved2[1];
     uint32          sparing_table_size;
     char            sparing_tables[number_of_sparing_tables * 4];
-}
+};
 
 /* Sparing Table (UDF 2.60 2.2.12) */
 struct udf_sparing_table {
@@ -364,13 +364,13 @@ struct udf_sparing_table {
     uint16          reallocation_table_length;
     char            reserved[2];
     char            map_entry_buf[8 * reallocation_table_length];
-}
+};
 
 /* Map Entry (UDF 2.60 2.2.12) */
 struct udf_map_entry {
     uint32          original_location;
     uint32          mapped_location;
-}
+};
 """  # noqa: E501
 c_udf = cstruct().load(udf_def)
 

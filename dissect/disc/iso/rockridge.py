@@ -237,7 +237,7 @@ class RockRidgeEntry(ISO9660Entry):
 
                 if unparsed_entry.signature == SystemUseSignature.CONTINUATION_AREA.value:
                     # There are additional system use entries!
-                    continuation_entry = c_rockridge.SU_CE_s(unparsed_entry.dumps())
+                    continuation_entry = c_rockridge.SU_CE_s(bytes(unparsed_entry))
                     new_block = RangeStream(
                         self.disc.fh, continuation_entry.extent * self.disc.block_size, continuation_entry.size
                     )
@@ -254,7 +254,7 @@ class RockRidgeEntry(ISO9660Entry):
             raise KeyError(signature)
 
         for instance in self._system_use_entries[signature.value]:
-            yield instance.dumps()
+            yield bytes(instance)
 
     def has_system_use_entry(self, signature: RockRidgeSignature | SystemUseSignature) -> bool:
         """Returns whether or not this directory record has one or more system use entries of the given signature."""
